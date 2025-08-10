@@ -1,0 +1,87 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+	background: linear-gradient(135deg, #f6fafd 0%, #eaf2fa 100%);
+	color: #23487a;
+	font-family: 'Inter', 'Montserrat', sans-serif;
+	font-size: 1rem;
+	line-height: 1.7;
+	min-height: 100vh;
+}
+
+h1, h2, h3, h4, h5, h6 {
+	font-family: 'Montserrat', 'Inter', sans-serif;
+	font-weight: 700;
+	color: #23487a;
+	margin-bottom: 0.5em;
+}
+
+a, button {
+	border-radius: 1rem;
+	box-shadow: 0 2px 12px 0 rgba(41, 65, 97, 0.08);
+	transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+	outline: none;
+}
+
+.card {
+	background: #fff;
+	border-radius: 1.5rem;
+	box-shadow: 0 4px 24px 0 rgba(41, 65, 97, 0.12);
+	padding: 2rem;
+	margin-bottom: 2rem;
+}
+
+.btn-primary {
+	background: #4177b7;
+	color: #fff;
+	border-radius: 1rem;
+	padding: 0.75rem 2rem;
+	font-weight: 600;
+	box-shadow: 0 2px 12px 0 rgba(41, 65, 97, 0.08);
+	transition: background 0.2s;
+}
+.btn-primary:hover {
+	background: #23487a;
+}
+.btn-accent {
+	background: #6c879c;
+	color: #fff;
+	border-radius: 1rem;
+	padding: 0.75rem 2rem;
+	font-weight: 600;
+	box-shadow: 0 2px 12px 0 rgba(41, 65, 97, 0.08);
+	transition: background 0.2s;
+}
+.btn-accent:hover {
+	background: #395366;
+}
+.btn-outline {
+	border: 2px solid #4177b7;
+	color: #4177b7;
+	border-radius: 1rem;
+	padding: 0.75rem 2rem;
+	font-weight: 600;
+	background: #fff;
+	box-shadow: 0 2px 12px 0 rgba(41, 65, 97, 0.08);
+	transition: background 0.2s, color 0.2s;
+}
+.btn-outline:hover {
+	background: #4177b7;
+	color: #fff;
+}
+
+input, select, textarea {
+	border-radius: 1rem;
+	border: 1px solid #d6e4f4;
+	padding: 1rem;
+	font-size: 1rem;
+	font-family: 'Inter', 'Montserrat', sans-serif;
+	box-shadow: 0 2px 12px 0 rgba(41, 65, 97, 0.04);
+	transition: border 0.2s, box-shadow 0.2s;
+}
+input:focus, select:focus, textarea:focus {
+	border-color: #4177b7;
+	box-shadow: 0 2px 12px 0 rgba(41, 65, 97, 0.12);
+}
