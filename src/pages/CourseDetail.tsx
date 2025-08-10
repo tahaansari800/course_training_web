@@ -24,10 +24,52 @@ const CourseDetail = () => {
     );
   }
 
-  const handleWhatsAppEnquiry = () => {
-    const message = `Hi! I'm interested in the "${course.title}" course. Could you please provide more information about enrollment and schedule?`;
-    const whatsappUrl = `https://wa.me/919876543210?text=${encodeURIComponent(message)}`;
-    window.open(whatsappUrl, '_blank');
+  const handleWhatsAppEnquiry = async () => {
+    try {
+      // Get device information
+      const deviceInfo = {
+        userAgent: navigator.userAgent,
+        platform: navigator.platform,
+        vendor: navigator.vendor,
+        language: navigator.language,
+        screenSize: `${window.screen.width}x${window.screen.height}`,
+        timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone
+      };
+
+      // Get location information
+      let locationInfo = 'Location permission denied';
+      try {
+        const position: GeolocationPosition = await new Promise((resolve, reject) => {
+          navigator.geolocation.getCurrentPosition(
+            (pos: GeolocationPosition) => resolve(pos),
+            (err: GeolocationPositionError) => reject(err)
+          );
+        });
+        locationInfo = `Location: ${position.coords.latitude}, ${position.coords.longitude}`;
+      } catch (error) {
+        console.log('Location access denied or unavailable');
+      }
+
+      // Format the message with all information
+      const message = `Hi! I'm interested in the "${course.title}" course.\n\n` +
+        `*Device Information:*\n` +
+        `- Browser: ${deviceInfo.userAgent.split(')')[0]})\n` +
+        `- Platform: ${deviceInfo.platform}\n` +
+        `- Language: ${deviceInfo.language}\n` +
+        `- Screen Size: ${deviceInfo.screenSize}\n` +
+        `- Time Zone: ${deviceInfo.timeZone}\n\n` +
+        `*Location Info:*\n${locationInfo}\n\n` +
+        `Could you please provide more information about enrollment and schedule?`;
+
+      const whatsappUrl = `https://wa.me/918698334725?text=${encodeURIComponent(message)}`;
+      window.open(whatsappUrl, '_blank');
+    } catch (error) {
+      console.error('Error gathering information:', error);
+      // Fallback message if there's an error
+      const fallbackMessage = `Hi! I'm interested in the "${course.title}" course. Could you please provide more information about enrollment and schedule?`;
+      const whatsappUrl = `https://wa.me/918698334725?text=${encodeURIComponent(fallbackMessage)}`;
+      window.open(whatsappUrl, '_blank');
+    }
   };
 
   return (

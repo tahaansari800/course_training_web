@@ -22,7 +22,15 @@ const Contact = () => {
     e.preventDefault();
     // Handle form submission here
     console.log('Form submitted:', formData);
-    alert('Thank you for your message! We will get back to you soon.');
+    
+    // Create WhatsApp message
+    const whatsappMessage = `*New Contact Form Submission*\n\nName: ${formData.name}\nEmail: ${formData.email}\nPhone: ${formData.phone}\nSubject: ${formData.subject}\n\nMessage: ${formData.message}`;
+    
+    // Open WhatsApp with prefilled message
+    const whatsappUrl = `https://wa.me/918698334725?text=${encodeURIComponent(whatsappMessage)}`;
+    window.open(whatsappUrl, '_blank');
+
+    alert('Thank you for your message! Opening WhatsApp to connect with us directly.');
     setFormData({
       name: '',
       email: '',
@@ -46,9 +54,9 @@ const Contact = () => {
       icon: Phone,
       title: 'Phone',
       details: [
-        '+91 98765 43210',
+        '+91 86983 34725',
         '+91 98765 43211',
-        'WhatsApp: +91 98765 43210'
+        'WhatsApp: +91 86983 34725'
       ]
     },
     {
@@ -125,7 +133,7 @@ const Contact = () => {
                 Get instant answers to your questions via WhatsApp. Our team is available during business hours.
               </p>
               <a
-                href="https://wa.me/919876543210"
+                href="https://wa.me/918698334725"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center space-x-2 bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition-colors duration-300"
